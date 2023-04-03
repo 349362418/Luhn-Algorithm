@@ -20,6 +20,8 @@ def printMenu():
 '''
      Here the user will input their information.
      The information they input will be stored in the CustomerData file
+     It will open and append the information into the file.
+     The information will be written and stored
      Until they wish to generate the information to see.
 '''
 def enterCustomerInfo():
@@ -71,22 +73,21 @@ def validatePostalCode():
     This function may also be broken down further depending on your algorithm/approach
 '''
 def validateCreditCard():
+    #use loop
+    #num in place[odd]
+    #= total = sum1
+    #lost cause, dont know hhats going on, moov on
     pass    # Remove this pass statement and add your own code below
 
+
 '''
-    This function is to be edited to achieve the task.
-    It is your decision to make this function a procedural or functional type
-    You may place as many or as few parameters as needed
-    This function may also be broken down further depending on your algorithm/approach
+    Here the inputs and data given from user will become shown and presented to user.
+    It opens file, reads then close.
 '''
 def generateCustomerDataFile():
-    
-    #customer_files.writelines("First name | Last name | City | Postal code | Credit card number")
-    
     customer_files = open("CustomerData.txt","r")
     print(customer_files.read())
     customer_files.close()
-    
     
 
 ####################################################################
