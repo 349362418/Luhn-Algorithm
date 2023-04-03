@@ -45,6 +45,9 @@ def enterCustomerInfo():
     customer_files.writelines(" | ")
     customer_files.writelines(credit_card_num)
     customer_files.writelines(" \n")
+    customer_files.close()
+
+    
 
 
 '''
@@ -105,22 +108,21 @@ generateCustomerOption = "2"
 exitCondition = "9"
 
 # More variables for the main may be declared in the space below
-#user_id = 0
+user_id = 0
 
 while userInput != exitCondition:
     printMenu()                 # Printing out the main menu
     userInput = input();        # User selection from the menu
 
     if userInput == enterCustomerOption:
-        #user_id = +1
-        #print("Your user ID is: ",user_id)
-        
-        
         # Only the line below may be editted based on the parameter list and how you design the method return
         # Any necessary variables may be added to this if section, but nowhere else in the code
+        user_id = user_id +1                  
+        print("\nYour user ID is: ",user_id)
+        print()
         enterCustomerInfo()
         
-
+        
     elif userInput == generateCustomerOption: 
         # Only the line below may be editted based on the parameter list and how you design the method return
         generateCustomerDataFile()
