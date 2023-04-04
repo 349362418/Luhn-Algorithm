@@ -21,12 +21,10 @@ def printMenu():
      Here the user will input their information.
      The information they input will be stored in the CustomerData file
      It will open and append the information into the file.
-     The information will be written and stored
+     The information will be written, stored and closed
      Until they wish to generate the information to see.
 '''
 def enterCustomerInfo():
-    
-    
     folder = os.getcwd()
     file_name = folder + "\\CustomerSystem\\"+"CustomerData.txt"
     customer_files = open("CustomerData.txt","a")
@@ -53,8 +51,6 @@ def enterCustomerInfo():
     customer_files.close()
 
     
-
-
 '''
     This function is to be edited to achieve the task.
     It is your decision to make this function a procedural or functional type
@@ -62,12 +58,23 @@ def enterCustomerInfo():
     This function may also be broken down further depending on your algorithm/approach
 '''
 def validatePostalCode(postal_code):
+    file = open("postal_codes.csv","r")
+    postal_code = postal_code.upper()
+    postal_code = postal_code[:3]
     print(postal_code)
+    print(file.read())
+    if postal_code.find(postal_code) in file: #this part error, fix
+        print("yay")
+        return(postal_code)
+    else:
+        print("error, try again")
+        enterCustomerInfo()
 
     #file = open("postal_codes.csv","r")
    # print(file.read())
-   # file.close()
+    file.close()
     #if postal_code not in postal._codes.csv
+    
 
 '''
     This function is to be edited to achieve the task.
@@ -78,7 +85,8 @@ def validatePostalCode(postal_code):
 def validateCreditCard(credit_card_num):
     credit_card_num = [int(num) for num in credit_card_num] #change this
     print(credit_card_num)
-
+    #try and except  can be used here for int only inputs
+    
     #use loop
     #num in place[odd]
     #= total = sum1
@@ -88,7 +96,7 @@ def validateCreditCard(credit_card_num):
 
 '''
     Here the inputs and data given from user will become shown and presented to user.
-    It opens file, reads then close.
+    It will simply open file, read, print then close.
 '''
 def generateCustomerDataFile():
     customer_files = open("CustomerData.txt","r")
