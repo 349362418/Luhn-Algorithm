@@ -25,17 +25,20 @@ def printMenu():
      Until they wish to generate the information to see.
 '''
 def enterCustomerInfo():
+    
+    
     folder = os.getcwd()
     file_name = folder + "\\CustomerSystem\\"+"CustomerData.txt"
     customer_files = open("CustomerData.txt","a")
-    
+    a= input
+    b = input
     first_name = str(input("First Name: "))
     last_name = str(input("Last Name: "))
     city = str(input("City: "))
     postal_code = input( "Postal Code: ")
-    validatePostalCode()
+    validatePostalCode(postal_code)
     credit_card_num = input("CreditCard Number: ")
-    validateCreditCard()
+    validateCreditCard(credit_card_num)
 
     customer_files.writelines(first_name)
     customer_files.writelines(" | ")
@@ -58,8 +61,8 @@ def enterCustomerInfo():
     You may place as many or as few parameters as needed
     This function may also be broken down further depending on your algorithm/approach
 '''
-def validatePostalCode():
-    pass
+def validatePostalCode(postal_code):
+    print(postal_code)
 
     #file = open("postal_codes.csv","r")
    # print(file.read())
@@ -72,7 +75,10 @@ def validatePostalCode():
     You may place as many or as few parameters as needed
     This function may also be broken down further depending on your algorithm/approach
 '''
-def validateCreditCard():
+def validateCreditCard(credit_card_num):
+    credit_card_num = [int(num) for num in credit_card_num] #change this
+    print(credit_card_num)
+
     #use loop
     #num in place[odd]
     #= total = sum1
